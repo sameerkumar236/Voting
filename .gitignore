@@ -1,0 +1,4 @@
+node_modules
+.env
+.env.*
+frontend/_vite-temp/node_modules
