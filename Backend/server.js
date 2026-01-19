@@ -1,31 +1,42 @@
 import express from "express";
 import passport from "passport";
 import cors from "cors";
-import bodyParser from "body-parser";
+import dotenv from "dotenv";
+
 import connectdb from "./db/connection.db.js";
 import "./auth/login.auth.js";
 
+// Load env variables
+dotenv.config();
+
 const app = express();
-const port = 5000;
+const PORT = process.env.PORT || 5000;
+
+// ------------------- MIDDLEWARE -------------------
+
+// JSON parser (no need body-parser)
+app.use(express.json());
 
 // CORS
-app.use(cors({
-  origin: ["http://localhost:5173"],
-  credentials: true,
-}));
-
-app.use(bodyParser.json());
-
-// DB
-connectdb();
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
 
 // Passport
 app.use(passport.initialize());
 
-// Local Strategy
-const LocalAuthMiddleware = passport.authenticate("local", { session: false });
+// ------------------- DATABASE -------------------
+connectdb();
 
-// Routes
+// ------------------- AUTH -------------------
+const LocalAuthMiddleware = passport.authenticate("local", {
+  session: false,
+});
+
+// ------------------- ROUTES -------------------
 import signupRoutes from "./routes/signupRoutes.js";
 import loginRoutes from "./routes/loginRoutes.js";
 import candidateRoutes from "./routes/candidateRoutes.js";
@@ -38,27 +49,22 @@ import adminVoterRoutes from "./routes/adminVoterRoutes.js";
 
 // Public Routes
 app.use("/api/signup", signupRoutes);
-app.use("/login", LocalAuthMiddleware, loginRoutes);
+app.use("/api/login", LocalAuthMiddleware, loginRoutes);
 
 // Protected Routes
 app.use("/api/candidates", candidateRoutes);
 app.use("/api/vote", voteRoutes);
-
-// JWT verify
 app.use("/api/verify", verifyRoute);
 
-
+// Admin Routes
 app.use("/api/admin/stats", adminStats);
-
-
-app.use("/api/voters", votersRoutes);
-
-
 app.use("/api/admin/change-password", adminChangePass);
-
 app.use("/api/admin", adminVoterRoutes);
 
+// Voters
+app.use("/api/voters", votersRoutes);
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
+// ------------------- SERVER -------------------
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
