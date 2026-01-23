@@ -4,7 +4,7 @@ import { verifyToken } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
-// GET all registered voters (Admin only)
+
 router.get("/", verifyToken, async (req, res) => {
   try {
     if (req.user.role !== "admin")

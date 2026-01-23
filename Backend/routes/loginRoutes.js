@@ -6,7 +6,7 @@ const router = express.Router();
 router.post("/", (req, res) => {
   const user = req.user;
 
-  // ⛔ If wrong username/password
+  
   if (!user) {
     return res.json({
       success: false,

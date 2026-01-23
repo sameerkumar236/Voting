@@ -16,11 +16,11 @@ router.post("/", verifyToken, async (req, res) => {
     const admin = await Signup.findById(req.user.id);
     if (!admin) return res.json({ success: false, message: "Admin not found" });
 
-    // Old password match check
+    
     const match = await bcrypt.compare(oldPass, admin.password);
     if (!match) return res.json({ success: false, message: "Old password incorrect" });
 
-    // NEW PASSWORD HASH
+    
     const hashed = await bcrypt.hash(newPass, 10);
 
     admin.password = hashed;

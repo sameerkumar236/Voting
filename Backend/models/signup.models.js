@@ -16,12 +16,12 @@ const signupSchema = new mongoose.Schema({
   aadhar: {
     type: String,
     required: true,
-    unique: true  // agar har user ka aadhaar unique hona chahiye
+    unique: true  
   },
   phone: {
     type: String,
     required: true,
-    unique: true  // agar har user ka phone unique hona chahiye
+    unique: true 
   },
   role: {
     type: String,

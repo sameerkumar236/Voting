@@ -4,13 +4,13 @@ import { verifyToken } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
-// Get all candidates
+
 router.get("/", async (req, res) => {
   const data = await Candidate.find();
   res.json(data);
 });
 
-// Add candidate (admin only)
+
 router.post("/", verifyToken, async (req, res) => {
   if (req.user.role !== "admin")
     return res.json({ success: false, message: "Admin only" });
@@ -19,7 +19,7 @@ router.post("/", verifyToken, async (req, res) => {
   res.json({ success: true, candidate: c });
 });
 
-// DELETE candidate (admin only)
+
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
     if (req.user.role !== "admin")
