@@ -23,12 +23,10 @@ function Login() {
 
       const loggedUser = response.data.user;
 
-      // Save token for future
+      
       localStorage.setItem("token", response.data.token);
 
-      // ===============================
-      // 🔥 ADMIN LOGIN FLOW
-      // ===============================
+      
       if (isAdmin) {
         if (loggedUser.role !== "admin") {
           alert("This account is not an admin!");
@@ -40,9 +38,7 @@ function Login() {
         return;
       }
 
-      // ===============================
-      // 🔥 NORMAL USER LOGIN FLOW
-      // ===============================
+     
       if (loggedUser.role !== "user") {
         alert("You cannot login as normal user with an admin account!");
         return;
@@ -88,7 +84,7 @@ function Login() {
           placeholder="Enter your password"
         />
 
-        {/* ADMIN CHECKBOX */}
+       
         <label className="flex items-center gap-2 mb-4">
           <input
             type="checkbox"

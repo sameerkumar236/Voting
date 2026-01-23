@@ -6,7 +6,7 @@ const AdminCandidates = () => {
   const [candidates, setCandidates] = useState([]);
   const [form, setForm] = useState({ name: "", party: "", img: "" });
 
-  // Popup States
+  
   const [showPopup, setShowPopup] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
 
@@ -52,7 +52,7 @@ const AdminCandidates = () => {
     <AdminLayout>
       <h1 className="text-3xl font-bold mb-6 text-black">Manage Candidates</h1>
 
-      {/* ADD CANDIDATE FORM */}
+      
       <div className="bg-[#1a1f2e] shadow-xl border border-gray-700 p-6 rounded-xl mb-8 max-w-xl text-white">
         <h2 className="text-xl font-semibold mb-4 text-blue-400">Add New Candidate</h2>
 
@@ -85,7 +85,7 @@ const AdminCandidates = () => {
         </button>
       </div>
 
-      {/* CANDIDATES LIST */}
+    
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {candidates.map((c) => (
           <div
@@ -110,7 +110,7 @@ const AdminCandidates = () => {
         ))}
       </div>
 
-      {/* DELETE CONFIRMATION POPUP */}
+      
       {showPopup && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center">
           <div className="bg-[#1a1f2e] p-6 rounded-xl shadow-xl w-80 text-center border border-gray-700 text-white">

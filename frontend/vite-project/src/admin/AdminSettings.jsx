@@ -7,7 +7,7 @@ const AdminSettings = () => {
   const [newPass, setNewPass] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
 
-  // CHANGE PASSWORD
+ 
   const changePassword = async () => {
     if (!oldPass || !newPass || !confirmPass)
       return alert("Please fill all fields");
@@ -37,7 +37,7 @@ const AdminSettings = () => {
     }
   };
 
-  // LOGOUT
+ 
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("alreadySignedUp");
@@ -45,7 +45,7 @@ const AdminSettings = () => {
     window.location.href = "/Login";
   };
 
-  // RESET ALL VOTERS
+  
   const resetAllVoters = async () => {
     if (!confirm("Are you sure you want to reset ALL voter votes?"))
       return;
@@ -72,7 +72,7 @@ const AdminSettings = () => {
           Admin Settings
         </h1>
 
-        {/* CHANGE PASSWORD */}
+      
         <div className="max-w-xl bg-[#1a1f2e] shadow-xl p-6 rounded-xl border border-gray-700 mb-10">
           <h2 className="text-xl font-semibold mb-4 text-blue-400">
             Change Password
@@ -124,7 +124,7 @@ const AdminSettings = () => {
           </button>
         </div>
 
-        {/* RESET ALL VOTERS */}
+        
         <div className="max-w-xl bg-[#1a1f2e] shadow-xl p-6 rounded-xl border border-gray-700">
           <h2 className="text-xl font-semibold mb-4 text-yellow-400">
             Reset All Voters

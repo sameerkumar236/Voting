@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
 
-// ======================
-// REAL-TIME TIMER (BACKGROUND ME BHI CHALTA HAI)
-// ======================
+
 const FancyTimer = ({ onFinish }) => {
-  const FULL_TIME = 3600; // 1 day (in seconds)
+  const FULL_TIME = 3600; 
 
   const getRemainingTime = () => {
     const start = localStorage.getItem("timerStart");
@@ -74,9 +72,7 @@ const FancyTimer = ({ onFinish }) => {
   );
 };
 
-// ======================
-// MAIN RESULT PAGE
-// ======================
+
 const Result = () => {
   const [candidates, setCandidates] = useState([]);
   const [showResult, setShowResult] = useState(false);

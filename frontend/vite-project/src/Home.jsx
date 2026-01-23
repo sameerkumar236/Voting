@@ -26,9 +26,7 @@ const Home = () => {
         </div>
 
         <div className="lg:w-1/2 flex justify-center relative">
-          {/* <div className="relative -right-60 top-52 transform -translate-y-1/2 w-90 h-80 bg-white rounded-full  hidden lg:block"></div> */}
-
-          {/* 👇 Ye hai sahi image tag */}
+          
           <div className="relative z-10">
             <img
               src={newvote}

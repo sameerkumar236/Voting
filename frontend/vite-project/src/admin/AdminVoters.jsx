@@ -6,7 +6,7 @@ const AdminVoters = () => {
   const [voters, setVoters] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch voters from backend
+
   const loadVoters = async () => {
     try {
       const res = await api.get("/api/voters", {

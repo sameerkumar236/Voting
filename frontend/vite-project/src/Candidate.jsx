@@ -6,26 +6,20 @@ function Candidate() {
   const [selectedCandidate, setSelectedCandidate] = useState(null);
   const [showPopup, setShowPopup] = useState(false);
 
-  // ============================
-  // FETCH CANDIDATES FROM BACKEND
-  // ============================
+  
   useEffect(() => {
     fetch("http://localhost:5000/api/candidates")
       .then((res) => res.json())
       .then((data) => setCandidateList(data));
   }, []);
 
-  // ============================
-  // ON VOTE BUTTON CLICK
-  // ============================
+  
   const handleVoteClick = (id) => {
     setSelectedCandidate(id);
     setShowPopup(true);
   };
 
-  // ============================
-  // SUBMIT VOTE
-  // ============================
+  
   const submitVote = async () => {
     if (aadhar.trim().length !== 12) {
       alert("Please enter a valid 12-digit Aadhar Number!");
@@ -54,7 +48,7 @@ function Candidate() {
 
   return (
     <div className="min-h-screen bg-linear-to-b">
-      {/* Candidate List */}
+      
       <div className="flex flex-col items-center py-10 bg-white rounded-t-3xl mx-4 my-6">
         <h2 className="text-3xl font-bold text-blue-900 mb-10">
           Candidate List
@@ -85,9 +79,7 @@ function Candidate() {
         </div>
       </div>
 
-      {/* ============================
-          Aadhar Popup Box
-       ============================ */}
+      
       {showPopup && (
        <div className="fixed inset-0 bg-black/30 backdrop-blur-md flex items-center justify-center">
           <div className="bg-white p-6 rounded-xl shadow-lg w-80 text-center">

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 function Navbar() {
   const navigate = useNavigate();
 
-  // 🔥 Logout Handler
+ 
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("alreadySignedUp");
