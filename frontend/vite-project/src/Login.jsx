@@ -14,7 +14,7 @@ function Login() {
     if (!name || !password) return alert("Enter name and password");
 
     try {
-      const response = await api.post("/login", { name, password });
+      const response = await api.post("/api/login", { name, password });
 
       if (!response.data.success) {
         alert(response.data.message || "Login failed");
